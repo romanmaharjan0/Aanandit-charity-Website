@@ -1,0 +1,6 @@
+node_modules/
+client/dist/
+.env
+*.log
+# Exported SQL data contains password hashes: never commit it
+migration/export/

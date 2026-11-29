@@ -1,0 +1,17 @@
+# One-click setup for Render (https://render.com): New > Blueprint > pick this repo.
+# Runs the API and the React site as a single free web service.
+services:
+  - type: web
+    name: aanandit-charity
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
